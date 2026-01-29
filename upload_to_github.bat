@@ -22,9 +22,9 @@ if not exist .git (
     echo [INFO] 이미 Git 저장소가 존재합니다.
 )
 
-:: 3. Git 사용자 설정 (오류 방지를 위해 자동 설정)
-:: 사용자가 입력을 잘못해서 오류가 나는 것을 방지하기 위해 기본값으로 설정합니다.
-echo [INFO] Git 사용자 정보를 자동으로 설정합니다...
+:: 3. Git 설정 (SSL 오류 해결 및 사용자 설정)
+echo [INFO] Git 설정을 적용합니다 (SSL 검증 해제)...
+git config http.sslVerify false
 git config user.email "user@dividend-checker.local"
 git config user.name "Dividend Checker User"
 
@@ -48,8 +48,9 @@ git push -u origin main
 
 if %errorlevel% neq 0 (
     echo.
-    echo [ERROR] 업로드에 실패했습니다. 
-    echo 위의 에러 메시지를 확인해주세요.
+    echo [ERROR] 업로드에 실패했습니다.
+    echo 1. 인터넷 연결을 확인해주세요.
+    echo 2. 회사망/공용망인 경우 방화벽 문제일 수 있습니다.
 ) else (
     echo.
     echo [SUCCESS] 성공적으로 업로드되었습니다!
